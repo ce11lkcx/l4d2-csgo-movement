@@ -3,7 +3,7 @@
 // 3682269827 / march-15 build 3760744116):
 //   run 250, walk x0.52, duck x0.34
 //   ground accel 5.5, friction 5.2, stopspeed 80
-//   air accel 12 with a 30 u/s wish cap (Source AirAccelerate)
+//   air accel 32 with a 30 u/s wish cap (Source AirAccelerate)
 //   jump impulse 301.993377, stamina max 80 / range 100
 //   jump cost 0.08, land cost 0.05, recover 60/s
 //   bunnyhop crop 1.1x horizontal speed, applied before the impulse
@@ -12,8 +12,8 @@
 // L4D2 is 30 tick. CS:GO applies the 30 wish cap once per command, and at
 // 64 tick that is about 1920 u/s of redirect, enough to jump-peek and
 // come back. A raw cap of 30 here only turns half that fast, so the arc
-// feels stiff. AirStep scales the cap by dt*64. The acceleration term
-// stays 12 * wishspeed * dt, so holding one key still cannot surf.
+// feels stiff. AirStep scales the cap by dt*64. Acceleration is
+// 32 * wish speed * dt.
 
 if (!("CSGOMove" in getroottable()))
 {
@@ -34,7 +34,7 @@ if (!("CSGOMove" in getroottable()))
 		WalkMod = 0.52,
 		DuckMod = 0.34,
 		BhopFactor = 1.1,
-		AirAccel = 12.0,
+		AirAccel = 32.0,
 		AirWishCap = 30.0,
 		TickRef = 64.0,
 		GroundAccel = 5.5,
@@ -50,7 +50,7 @@ if (!("CSGOMove" in getroottable()))
 		{
 			this.ApplyEngineCvars()
 			this.EnsureTimer()
-			printl("[CSGO Movement] active. air accel 12, wish cap 30 scaled to 64-tick, ground 5.5 / friction 5.2. chat: !csgo")
+			printl("[CSGO Movement] active. air accel 32 * wish * dt, wish cap 30 scaled to 64-tick, ground 5.5 / friction 5.2. chat: !csgo")
 			EntFire("worldspawn", "RunScriptCode", "::CSGOMove.Welcome()", 2.5)
 		},
 

@@ -2,8 +2,8 @@
 {
 	addonSteamAppID		550
 	addontitle			"CS:GO Movement"
-	addonversion		"1.2"
+	addonversion		"1.3"
 	addontagline		"CS:GO air strafe and unsticky ground"
 	addonauthor			"local port"
-	addonDescription	"L4D2 port of CS:GO movement. Air accel 12 with the 30 wish cap scaled to 64-tick so jump-peeks can turn and come back on 30-tick. Ground accel 5.5 and friction 5.2 when the engine releases those cvars. Run 250, jump 301.993, stamina, 1.1x horizontal bhop cap. Chat: !csgo"
+	addonDescription	"L4D2 port of CS:GO movement. Air accel is 32 * wish speed * dt, wish cap 30 scaled to 64-tick so jump-peeks can turn and come back. Ground accel 5.5 and friction 5.2. Chat: !csgo"
 }

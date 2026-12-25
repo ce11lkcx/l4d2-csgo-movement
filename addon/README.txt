@@ -15,9 +15,8 @@ L4D2 is 30 tick, so the same cap only bought about half of that, and the
 arc died before you could swing out and return.
 
 The cap is now multiplied by dt*64. One server frame has the same turn
-budget as a 64-tick CS:GO frame. Acceleration stays 12 * wish speed * dt,
-so holding one direction does not turn into surf. A/D is read from both
-the button mask and m_nButtons.
+budget as a 64-tick CS:GO frame. Acceleration is 32 * wish speed * dt.
+A/D is read from both the button mask and m_nButtons.
 
 On the ground, the script asks the engine to drop sv_friction and
 sv_accelerate, then applies CS:GO itself: friction 5.2, stopspeed 80,
