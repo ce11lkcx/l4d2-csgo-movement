@@ -1,6 +1,6 @@
 # L4D2 CS:GO Movement
 
-Left 4 Dead 2 VScript addon. Survivor air strafe uses CS:GO AirAccelerate (accel 12, wish cap 30). Ground uses friction 5.2 and accelerate 5.5 when the engine releases those cvars.
+Left 4 Dead 2 VScript addon. Survivor air strafe uses CS:GO AirAccelerate (accel 12). The 30 wish cap is scaled by `dt * 64` so a 30-tick server can jump-peek like 64-tick CS:GO. Ground uses friction 5.2 and accelerate 5.5 when the engine releases those cvars.
 
 Prebuilt addon: [`l4d2_csgo_movement.vpk`](l4d2_csgo_movement.vpk)
 

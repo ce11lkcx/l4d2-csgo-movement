@@ -7,20 +7,17 @@ Enable it in the main menu Add-ons list, then start a campaign (listen server).
 Console should print: [CSGO Movement] active
 Chat: !csgo
 
-What changed in 1.1
+What changed in 1.2
 -------------------
-Air spin-jumps were still L4D2: the survivor air move barely redirects, so
-turning while holding A/D felt late and sticky. The jump crop also used 3D
-speed, so the upward jump itself ate horizontal speed.
+Jump-peeks still could not come back. CS:GO spends the 30 wish cap once
+per command. At 64 tick that is about 1920 units/second of air redirect.
+L4D2 is 30 tick, so the same cap only bought about half of that, and the
+arc died before you could swing out and return.
 
-Now, in the air, survivors run Source AirAccelerate exactly:
-  sv_airaccelerate 12
-  wish cap 30
-  accel uses the full wish speed (up to 250); the cap only limits how much
-  of that 30 you do not already have along the key direction
-The cap is NOT multiplied. A bigger cap is surf, not CS:GO. L4D2 samples
-the mouse at 30 tick instead of 64, so a very fast spin is a little coarser
-than matchmaking CS:GO, but the redirect itself is no longer L4D2's dead air.
+The cap is now multiplied by dt*64. One server frame has the same turn
+budget as a 64-tick CS:GO frame. Acceleration stays 12 * wish speed * dt,
+so holding one direction does not turn into surf. A/D is read from both
+the button mask and m_nButtons.
 
 On the ground, the script asks the engine to drop sv_friction and
 sv_accelerate, then applies CS:GO itself: friction 5.2, stopspeed 80,
@@ -61,4 +58,5 @@ Source note
 -----------
 Workshop items 3682269827 and 3760744116 ("march 15") are not publicly
 downloadable. This is not a copy of that Lua. It is Valve's CS:GO movement
-ruleset. Air strafe uses the real 30 wish cap; it is not scaled up.
+ruleset. The 30 wish cap is scaled by dt*64 so 30-tick jump-peeks turn
+like 64-tick CS:GO. It is not a surf airaccel.

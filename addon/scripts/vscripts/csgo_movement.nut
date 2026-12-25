@@ -9,11 +9,11 @@
 //   bunnyhop crop 1.1x horizontal speed, applied before the impulse
 // Ladders, noclip, deep water, pins and incaps stay on the engine.
 //
-// L4D2 is 30 tick and does not run CS AirAccelerate for survivors, so
-// holding A/D and turning the mouse used to do almost nothing. AirStep is
-// the real Source function: wish cap stays 30 (not scaled). Scaling it
-// would be surf, not CS:GO. accel = 12 * full wish speed * dt, then
-// clamped by how much of that 30 you do not already have.
+// L4D2 is 30 tick. CS:GO applies the 30 wish cap once per command, and at
+// 64 tick that is about 1920 u/s of redirect, enough to jump-peek and
+// come back. A raw cap of 30 here only turns half that fast, so the arc
+// feels stiff. AirStep scales the cap by dt*64. The acceleration term
+// stays 12 * wishspeed * dt, so holding one key still cannot surf.
 
 if (!("CSGOMove" in getroottable()))
 {
@@ -36,6 +36,7 @@ if (!("CSGOMove" in getroottable()))
 		BhopFactor = 1.1,
 		AirAccel = 12.0,
 		AirWishCap = 30.0,
+		TickRef = 64.0,
 		GroundAccel = 5.5,
 		Friction = 5.2,
 		StopSpeed = 80.0,
@@ -49,7 +50,7 @@ if (!("CSGOMove" in getroottable()))
 		{
 			this.ApplyEngineCvars()
 			this.EnsureTimer()
-			printl("[CSGO Movement] active. air accel 12 / wish cap 30, ground 5.5 / friction 5.2. chat: !csgo")
+			printl("[CSGO Movement] active. air accel 12, wish cap 30 scaled to 64-tick, ground 5.5 / friction 5.2. chat: !csgo")
 			EntFire("worldspawn", "RunScriptCode", "::CSGOMove.Welcome()", 2.5)
 		},
 
@@ -452,9 +453,15 @@ if (!("CSGOMove" in getroottable()))
 
 		AirStep = function(hx, hy, wish, dt)
 		{
+			local budget = dt * this.TickRef
+			if (budget < 0.0)
+				budget = 0.0
+			if (budget > 4.0)
+				budget = 4.0
 			local cap = wish.speed
-			if (cap > this.AirWishCap)
-				cap = this.AirWishCap
+			local wishCap = this.AirWishCap * budget
+			if (cap > wishCap)
+				cap = wishCap
 			local dot = (hx * wish.sx) + (hy * wish.sy)
 			local add = cap - dot
 			if (add <= 0.0)
@@ -579,6 +586,13 @@ if (!("CSGOMove" in getroottable()))
 				buttons = player.GetButtonMask()
 			}
 			catch (errBtn)
+			{
+			}
+			try
+			{
+				buttons = buttons | NetProps.GetPropInt(player, "m_nButtons")
+			}
+			catch (errHeld)
 			{
 			}
 			try
